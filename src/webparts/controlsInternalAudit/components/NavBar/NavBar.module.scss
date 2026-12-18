@@ -1,0 +1,72 @@
+@use '../styles/variables' as v;
+
+.nav {
+  position: relative;
+  z-index: 2;
+  background: v.$nav-bg;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 38px;
+  max-width: v.$content-width;
+  margin: 0 auto;
+  padding: 0 v.$page-gutter;
+  list-style: none;
+}
+
+.item {
+  margin: 0;
+}
+
+.link {
+  position: relative;
+  display: block;
+  padding: 15px 0 13px;
+  color: v.$nav-text;
+  font-size: 12.5px;
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 2px;
+    background: transparent;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: v.$text-strong;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$blue-600;
+    outline-offset: 2px;
+  }
+}
+
+.active {
+  color: v.$text-strong;
+  font-weight: 700;
+
+  &::after {
+    background: v.$text-strong;
+  }
+}
+
+@container cia (max-width: 760px) {
+  .list {
+    flex-wrap: nowrap;
+    gap: 0 24px;
+    padding: 0 v.$page-gutter-sm;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}

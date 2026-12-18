@@ -1,0 +1,33 @@
+define([], function () {
+  return {
+    PropertyPaneDescription: 'Controls & Internal Audit settings',
+    DisplayGroupName: 'Display',
+    SiteTitleFieldLabel: 'Site title (next to the logo)',
+    WelcomeTitleFieldLabel: 'Home page heading',
+    LogoUrlFieldLabel: 'Logo image URL (optional)',
+    HeroImageUrlFieldLabel: 'Round artwork image URL (optional)',
+    BackgroundImageUrlFieldLabel: 'Home page background image URL (optional)',
+    PageBackgroundImageUrlFieldLabel: 'Inner pages background image URL (optional)',
+    ImageUrlPlaceholder: 'Leave empty for the built-in drawing',
+    LinksGroupName: 'Additional resources links',
+    OnboardingUrlFieldLabel: 'A&A Onboarding link',
+    LearningPageUrlFieldLabel: 'A&A Learning Page link',
+    MediaGroupName: 'Videos and journey tracker',
+    VideoFolderUrlFieldLabel: 'Video folder (e.g. Site Assets/videos)',
+    VideoFolderUrlDescription: 'Plays <video name>.mp4 from this folder, with captions from <video name>.vtt. Video names are listed in the README.',
+    VideoUrlTemplateFieldLabel: 'Video link pattern ({id} = video id from the server site)',
+    TrackerSourceFieldLabel: 'Save each person\'s journey tracker in',
+    TrackerSourceSharePoint: 'SharePoint list',
+    TrackerSourceLocal: 'This browser (testing)',
+    TrackerListNameFieldLabel: 'Tracker list name',
+    TrackerSiteUrlFieldLabel: 'Tracker list site URL (optional)',
+    TrackerSiteUrlPlaceholder: 'Leave empty to use the current site',
+    LayoutGroupName: 'Layout',
+    FitToWidthFieldLabel: 'Same look on every screen resolution',
+    FitToWidthOn: 'On: the page scales with the screen width',
+    FitToWidthOff: 'Off: normal responsive layout',
+    SideGutterFieldLabel: 'Side bar width on each side at 100% zoom (% of the screen; 0 = full width at any zoom)',
+    GutterColorFieldLabel: 'Side bar colour',
+    GutterColorPlaceholder: 'e.g. #1e1f22, empty = transparent'
+  };
+});

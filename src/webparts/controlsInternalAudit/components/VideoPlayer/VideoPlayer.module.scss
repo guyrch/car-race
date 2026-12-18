@@ -1,0 +1,326 @@
+@use '../styles/variables' as v;
+
+// Look of the server site's player: black frame, slim bar, white progress, dark caption box.
+.player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  color: v.$white;
+  font-family: v.$font-family;
+  container-type: inline-size;
+  user-select: none;
+
+  &:fullscreen {
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+.idle {
+  cursor: none;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+// Play button in the middle while paused.
+.bigPlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 66px;
+  height: 40px;
+  padding: 9px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  background: rgba(110, 120, 132, 0.6);
+  color: v.$white;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(0, 173, 239, 0.9);
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$white;
+    outline-offset: 2px;
+  }
+}
+
+// Captions: white text in a dark box, centred above the bar.
+.captions {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  transition: bottom 0.2s ease;
+}
+
+.captionsRaised {
+  bottom: max(4%, 46px);
+}
+
+.captionLine {
+  padding: 0.1em 0.35em;
+  background: rgba(20, 20, 20, 0.78);
+  font-size: clamp(13px, 2.3cqw, 34px);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+// Bottom bar.
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 10px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 100%);
+  opacity: 1;
+  transition: opacity 0.25s ease;
+
+  .idle & {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.button {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: v.$white;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: #00adef;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #00adef;
+    outline-offset: 0;
+  }
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+}
+
+// Volume slider opens when the volume area is hovered or focused.
+.volumeSlider {
+  width: 0;
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(v.$white, v.$white) no-repeat, rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease,
+    margin 0.2s ease;
+
+  .volume:hover &,
+  .volume:focus-within & {
+    width: 64px;
+    margin: 0 8px 0 2px;
+    opacity: 1;
+  }
+
+  &::-webkit-slider-thumb {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: v.$white;
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: v.$white;
+  }
+}
+
+// Progress: thin line, white for the played part, with a round knob.
+.progress {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  margin: 0 8px;
+  cursor: pointer;
+  touch-action: none;
+
+  &:focus-visible {
+    outline: 2px solid #00adef;
+    outline-offset: 0;
+  }
+
+  &:hover .track {
+    height: 4px;
+  }
+
+  &:hover .knob {
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+
+.track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: height 0.12s ease;
+}
+
+.loaded,
+.played {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.loaded {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.played {
+  background: v.$white;
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: v.$white;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease;
+}
+
+.time {
+  flex: 0 0 auto;
+  min-width: 38px;
+  margin-right: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.settings {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  right: -6px;
+  bottom: 38px;
+  min-width: 150px;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: rgba(23, 35, 34, 0.92);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.menuTitle {
+  padding: 6px 14px 3px;
+  color: #9aa7ae;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.menuItem {
+  display: block;
+  width: 100%;
+  padding: 5px 14px 5px 28px;
+  border: 0;
+  background: transparent;
+  color: v.$white;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+
+  &[aria-checked='true'] {
+    background:
+      no-repeat 12px 50% / 8px 8px radial-gradient(circle, #00adef 0 3.5px, transparent 4px);
+    font-weight: 700;
+  }
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  &:disabled {
+    color: #78858c;
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .captions,
+  .track,
+  .knob,
+  .volumeSlider {
+    transition: none;
+  }
+}

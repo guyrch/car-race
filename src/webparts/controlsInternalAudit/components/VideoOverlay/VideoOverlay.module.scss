@@ -1,0 +1,158 @@
+@use '../styles/variables' as v;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 6vw;
+  background: #05070c;
+  font-family: v.$font-family;
+  animation: ciaFadeIn 0.2s ease-out;
+}
+
+@keyframes ciaFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #cfd6dc;
+  font-size: 30px;
+  line-height: 40px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: v.$white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$cyan-glow;
+    outline-offset: 2px;
+  }
+}
+
+// 16:9 player, as large as the window allows.
+.player {
+  position: relative;
+  // About three quarters of the window wide, as on the server site.
+  width: min(100%, 77vw, calc(84vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000000;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse 45% 55% at 50% 48%, #0f1a24 0%, #05070b 70%);
+  color: v.$white;
+}
+
+.posterLogo {
+  position: absolute;
+  top: 9%;
+  left: 7%;
+  font-size: clamp(20px, 3.6vw, 52px);
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.posterDot {
+  color: v.$brand-green;
+}
+
+.posterGlobe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  height: auto;
+  transform: translate(-50%, -52%);
+  filter: drop-shadow(0 0 18px rgba(79, 227, 240, 0.45));
+}
+
+.posterTitle {
+  position: absolute;
+  left: 7%;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(14px, 2.1vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+}
+
+.posterLine {
+  display: block;
+}
+
+// Play button on the opening card (same look as the player's).
+.posterPlay {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 66px;
+  height: 40px;
+  padding: 9px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  background: rgba(110, 120, 132, 0.6);
+  color: v.$white;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(0, 173, 239, 0.9);
+  }
+}
+
+.posterNote {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + 34px);
+  left: 50%;
+  padding: 4px 10px;
+  background: rgba(20, 20, 20, 0.78);
+  font-size: 14px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

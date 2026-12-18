@@ -1,0 +1,146 @@
+@use '../styles/variables' as v;
+
+.text {
+  margin: 0 0 14px;
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.heading {
+  margin: 0;
+  font-weight: 700;
+}
+
+.bullets,
+.numbered {
+  margin: 0 0 14px;
+  padding-left: 26px;
+
+  li {
+    margin: 2px 0;
+    padding-left: 6px;
+  }
+}
+
+.links {
+  margin: 0;
+  padding-left: 44px;
+
+  li {
+    margin: 3px 0;
+  }
+}
+
+.link {
+  color: #2f5fa8;
+  text-decoration: underline;
+
+  &:hover,
+  &:focus-visible {
+    color: #163f82;
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+  }
+}
+
+// Grid of light-cyan link buttons, four to a row.
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 18px;
+  margin: 26px 0 6px;
+}
+
+.tile,
+.boxButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid v.$tile-border;
+  border-radius: 2px;
+  background: linear-gradient(180deg, v.$tile-top 0%, v.$tile-bottom 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22);
+  color: v.$navy-900;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+
+  // Lifts slightly when hovered, as on the server site.
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$blue-600;
+    outline-offset: 2px;
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.tile {
+  min-height: 48px;
+  padding: 6px 12px;
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+
+// Bordered box ("Start here:").
+.box {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 16px 12px 8px;
+  border: 1px solid #7d8d99;
+  border-radius: 6px;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// The Terminal 1 link list box (no legend) is wider and taller.
+.box:not(.boxWithLegend) {
+  padding: 16px 12px 18px;
+}
+
+.legend {
+  margin-left: 12px;
+  padding: 0 10px;
+  color: v.$text-strong;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.boxButton {
+  display: inline-flex;
+  min-height: 42px;
+  margin: 4px 0 18px;
+  padding: 8px 14px;
+  font-size: 11px;
+}
+
+@container cia (max-width: 900px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

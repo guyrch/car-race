@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "0da491d3-794e-4394-9016-9f8cd57b5075",
+  "alias": "ControlsInternalAuditWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "TeamsPersonalApp",
+    "TeamsTab",
+    "SharePointFullPage"
+  ],
+  "supportsThemeVariants": false,
+  "supportsFullBleed": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced"
+      },
+      "title": {
+        "default": "Controls & Internal Audit"
+      },
+      "description": {
+        "default": "Controls & Internal Audit first-year learning journey: home page, kiosks and the learning pages."
+      },
+      "officeFabricIconFontName": "Airplane",
+      "properties": {
+        "siteTitle": "Controls & Internal Audit",
+        "welcomeTitle": "Welcome to your Controls & Internal Audit first-year learning journey",
+        "logoUrl": "",
+        "heroImageUrl": "",
+        "backgroundImageUrl": "",
+        "pageBackgroundImageUrl": "",
+        "onboardingUrl": "",
+        "learningPageUrl": "",
+        "videoFolderUrl": "",
+        "videoUrlTemplate": "",
+        "trackerSource": "SharePoint",
+        "trackerListName": "ControlsInternalAuditTracker",
+        "trackerSiteUrl": "",
+        "fitToWidth": true,
+        "sideGutter": 0,
+        "gutterColor": ""
+      }
+    }
+  ]
+}

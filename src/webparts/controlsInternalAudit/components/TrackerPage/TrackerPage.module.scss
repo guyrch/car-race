@@ -1,0 +1,322 @@
+@use '../styles/variables' as v;
+
+// Grey viewer background with white pages, like the PDF viewer of the server site.
+.viewer {
+  background: #d9dcdf;
+}
+
+.toolbar {
+  position: sticky;
+  top: 44px; // under the sticky nav bar
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 8px 24px;
+  border-bottom: 1px solid #c4c8cc;
+  background: #f3f4f5;
+  font-size: 12px;
+}
+
+.status {
+  color: v.$text-strong;
+  font-weight: 600;
+}
+
+.statusError {
+  color: #b42318;
+}
+
+.storage {
+  flex: 1 1 auto;
+  color: v.$text-muted;
+}
+
+.toolbarButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.toolButton {
+  padding: 7px 16px;
+  border: 1px solid v.$tile-border;
+  border-radius: 2px;
+  background: linear-gradient(180deg, v.$tile-top 0%, v.$tile-bottom 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+  color: v.$navy-900;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+}
+
+.toolPrimary {
+  border-color: v.$tab-navy;
+  background: v.$tab-navy;
+  color: v.$white;
+}
+
+.sheets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 24px 16px 60px;
+  border: 0;
+}
+
+// One letter-size page at 816px.
+.sheet {
+  position: relative;
+  width: 816px;
+  max-width: 100%;
+  min-height: 1056px;
+  padding-bottom: 60px;
+  background: v.$white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  color: #33393f;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.sheetFooter {
+  position: absolute;
+  left: 80px;
+  right: 60px;
+  bottom: 26px;
+  display: flex;
+  justify-content: space-between;
+  color: v.$text-muted;
+  font-size: 10px;
+}
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 112px;
+  margin-top: 8px;
+  padding: 0 80px;
+  border-bottom: 3px solid #2e6f84;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.25) 56%, rgba(255, 255, 255, 0.12) 100%),
+    linear-gradient(90deg, #4a97ad 0%, #5aa6bb 50%, #7cbfce 100%);
+}
+
+.bandTitle {
+  margin: 0;
+  color: #0b1f2a;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.bandPlane {
+  position: absolute;
+  top: 18px;
+  right: 170px;
+  width: 120px;
+  height: 40px;
+}
+
+.sheetBody {
+  padding: 26px 80px 0;
+
+  p {
+    margin: 0 0 16px;
+  }
+}
+
+.sheetHeading {
+  margin: 20px 0 6px;
+  color: #0b1f2a;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sheetList {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+.questions {
+  margin: 0 0 12px;
+  padding-left: 30px;
+  font-style: italic;
+
+  li {
+    margin-bottom: 14px;
+    padding-left: 4px;
+  }
+}
+
+.table {
+  width: 100%;
+  margin: 6px 0 22px;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 5px 8px;
+    border: 1.5px solid #2e5b6e;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    color: #0b1f2a;
+    font-size: 16.5px;
+    font-weight: 700;
+  }
+}
+
+// Form fields: plain white like the tracker PDF, dashed outline when focused.
+.fieldCell {
+  padding: 0 !important;
+  background: v.$white;
+}
+
+.select,
+.cellInput,
+.boxInput {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #33393f;
+  font-family: inherit;
+  font-size: 15px;
+
+  &:focus {
+    border: 1px dashed #4a5560;
+    outline: none;
+    background: #f4f8fb;
+  }
+}
+
+.select {
+  height: 36px;
+  padding: 0 2px 0 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cellInput {
+  min-height: 36px;
+  padding: 7px 8px;
+  resize: vertical;
+}
+
+input.cellInput {
+  height: 36px;
+}
+
+.fieldBlock {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 4px;
+  color: #0b1f2a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.boxInput {
+  min-height: 84px;
+  padding: 8px 10px;
+  border: 1.5px solid #2e5b6e;
+  background: v.$white;
+  resize: vertical;
+
+  &:focus {
+    border-style: solid;
+  }
+}
+
+/* ---------- cover ---------- */
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  min-height: 1056px;
+  padding: 90px 80px 120px;
+}
+
+.coverLogo {
+  color: #111111;
+  font-size: 68px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+
+.coverDot {
+  color: v.$brand-green;
+}
+
+.coverGlobe {
+  display: block;
+  width: 470px;
+  max-width: 100%;
+  height: auto;
+  margin: 60px auto 40px;
+}
+
+.coverTitle {
+  display: flex;
+  flex-direction: column;
+  margin: auto 0 0;
+  color: #0d2a4a;
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolButton {
+    transition: none;
+  }
+}
+
+@container cia (max-width: 760px) {
+  .sheet,
+  .cover {
+    min-height: 0;
+  }
+
+  .band,
+  .sheetBody,
+  .cover {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .bandTitle {
+    font-size: 26px;
+  }
+
+  .coverTitle {
+    font-size: 38px;
+  }
+}

@@ -1,0 +1,52 @@
+// Design tokens measured from the screenshots of the existing site (laid out at the 1440px design width).
+
+$font-family: 'Open Sans', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+
+// Brand
+$black-bar: #0a0b14;
+$brand-green: #86bc25;
+$navy-900: #13213a;
+$navy-700: #1d3557;
+$blue-600: #1565c0;
+
+// Kiosks
+$teal-100: #c9eef1;
+$teal-300: #7fd0d8;
+$teal-400: #55bcc8;
+$teal-500: #3aa6b4;
+$teal-600: #2b8794;
+$teal-800: #1c5a63;
+$screen-900: #0c1b22;
+$screen-700: #17323b;
+$cyan-glow: #4fe3f0;
+
+// Neutrals
+$white: #ffffff;
+$text-strong: #1c2430;
+$text: #3b4048;
+$text-muted: #5d636b;
+$nav-text: #3f4650;
+$nav-bg: rgba(246, 247, 249, 0.82);
+
+// Shape / depth
+$radius-sm: 4px;
+$radius-md: 8px;
+$shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.14);
+$shadow-button: 0 2px 6px rgba(0, 0, 0, 0.18);
+
+// Layout
+$content-width: 1200px;
+$page-gutter: 40px;
+$page-gutter-sm: 16px;
+
+// Inner pages (framed panel)
+$panel-frame: #0b1626;
+$panel-text: #26313c;
+$tab-navy: #12306f;
+$tab-navy-hover: #1c4ea3;
+$tab-active: #0c272b;
+$tile-top: #bdeef4;
+$tile-bottom: #97d9e4;
+$tile-border: #5db3c1;
+$card-top: #1557ad;
+$card-bottom: #0c3c8a;

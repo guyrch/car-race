@@ -1,0 +1,240 @@
+@use '../styles/variables' as v;
+
+.home {
+  position: relative;
+}
+
+/* ---------- welcome ---------- */
+
+.welcome {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: v.$content-width;
+  margin: 0 auto;
+  padding: 60px v.$page-gutter 0;
+}
+
+.welcomeText {
+  flex: 0 1 760px;
+  min-width: 0;
+}
+
+.title {
+  max-width: 640px;
+  margin: 0;
+  color: v.$text-strong;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+}
+
+// Line under the title that ends in a plane.
+.rule {
+  display: flex;
+  align-items: center;
+  margin: 8px 0 18px;
+}
+
+.ruleLine {
+  flex: 1 1 auto;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2a2f38 0%, #56606c 60%, rgba(86, 96, 108, 0.15) 100%);
+}
+
+.rulePlane {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 26px;
+  margin: -14px 0 0 -12px;
+}
+
+.text {
+  margin: 0;
+  color: v.$text;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.art {
+  flex: 0 0 300px;
+  margin-top: -16px;
+}
+
+.artImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- scroll cue ---------- */
+
+.cue {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 46px;
+}
+
+.cueButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid v.$navy-700;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  animation: ciaBob 2.4s ease-in-out infinite;
+
+  &:focus-visible {
+    outline: 2px solid v.$blue-600;
+    outline-offset: 3px;
+  }
+}
+
+.cueIcon {
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  fill: v.$blue-600;
+}
+
+// Moves up and down slowly.
+@keyframes ciaBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- kiosks ---------- */
+
+.kiosks {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 110px;
+  max-width: v.$content-width;
+  margin: 0 auto;
+  padding: 0 v.$page-gutter;
+  // Room for the sticky nav bar when the arrow scrolls here.
+  scroll-margin-top: 60px;
+}
+
+/* ---------- additional resources ---------- */
+
+.resources {
+  padding: 70px v.$page-gutter 70px;
+  text-align: center;
+}
+
+.resourcesTitle {
+  margin: 0 0 20px;
+  color: v.$white;
+  font-size: 15px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.resourceButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.resourceButton {
+  display: inline-block;
+  min-width: 170px;
+  padding: 14px 18px;
+  border-radius: 3px;
+  background: v.$white;
+  box-shadow: v.$shadow-button;
+  color: v.$navy-700;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  // Lifts slightly when hovered.
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.22);
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$blue-600;
+    outline-offset: 2px;
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cueButton {
+    animation: none;
+  }
+
+  .resourceButton {
+    transition: none;
+  }
+}
+
+/* ---------- narrow web part ---------- */
+
+@container cia (max-width: 1100px) {
+  .kiosks {
+    gap: 48px;
+  }
+}
+
+@container cia (max-width: 900px) {
+  .welcome {
+    flex-direction: column-reverse;
+    align-items: center;
+    padding-top: 32px;
+  }
+
+  .welcomeText {
+    flex-basis: auto;
+  }
+
+  .art {
+    flex-basis: auto;
+    width: 220px;
+    margin: 0;
+  }
+
+  .kiosks {
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+}
+
+@container cia (max-width: 600px) {
+  .welcome,
+  .kiosks,
+  .resources {
+    padding-left: v.$page-gutter-sm;
+    padding-right: v.$page-gutter-sm;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+}

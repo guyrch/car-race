@@ -1,0 +1,118 @@
+@use './styles/variables' as v;
+
+.root {
+  // Every responsive rule in the web part responds to this container (the web part width),
+  // not the browser window, so it also adapts inside narrow SharePoint sections.
+  container: cia / inline-size;
+  width: 100%;
+  font-family: v.$font-family;
+  color: v.$text;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+  }
+}
+
+// Holds the page and, while the page is scaled to fit, the empty side bars.
+.frame {
+  width: 100%;
+}
+
+// Laid out at the design width and scaled with `zoom` (width and zoom are set inline).
+.fitted {
+  margin: 0 auto;
+}
+
+.page {
+  position: relative;
+  // clip (not hidden): hides the overflow without making a scroll box, so the nav bar can stay sticky.
+  overflow: clip;
+}
+
+// The sticky nav bar: the second child of .page (after the black bar).
+.page > nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.main {
+  position: relative;
+}
+
+.plain {
+  background: #f4f5f7;
+}
+
+// Painted stand-in for the airport photo: hazy morning sky, the terminal glass and the shiny floor.
+.homeBackdrop {
+  background:
+    // misty city line on the horizon
+    radial-gradient(ellipse 60% 6% at 50% 41%, rgba(160, 150, 160, 0.35) 0%, rgba(160, 150, 160, 0) 100%),
+    // glow behind the kiosks
+    radial-gradient(ellipse 55% 18% at 50% 76%, rgba(86, 214, 222, 0.55) 0%, rgba(86, 214, 222, 0) 100%),
+    // light on the floor
+    radial-gradient(ellipse 40% 10% at 50% 86%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%),
+    // luggage at the left and right, out of focus
+    radial-gradient(ellipse 7% 16% at 6% 70%, rgba(48, 160, 200, 0.55) 0%, rgba(48, 160, 200, 0) 100%),
+    radial-gradient(ellipse 7% 12% at 95% 70%, rgba(240, 140, 60, 0.5) 0%, rgba(240, 140, 60, 0) 100%),
+    linear-gradient(
+      180deg,
+      #e9ebee 0%,
+      #e3e2e4 22%,
+      #e7d7d3 36%,
+      #e4c7bf 44%,
+      #c9b7b8 52%,
+      #a9b9c0 60%,
+      #7fbfc8 70%,
+      #9fd3d8 78%,
+      #d8c6c6 86%,
+      #c79a98 92%,
+      #c8a6a8 100%
+    );
+}
+
+// Painted stand-in for the inner pages' photo: a terminal window at sunset, with window frames.
+.terminalBackdrop {
+  background:
+    // window frames
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0,
+      rgba(0, 0, 0, 0) 176px,
+      rgba(48, 56, 70, 0.42) 176px,
+      rgba(48, 56, 70, 0.42) 188px
+    ),
+    // sun-lit cloud band on the right
+    radial-gradient(ellipse 30% 8% at 88% 38%, rgba(255, 228, 196, 0.55) 0%, rgba(255, 228, 196, 0) 100%),
+    // horizon haze
+    radial-gradient(ellipse 70% 10% at 50% 62%, rgba(255, 236, 225, 0.6) 0%, rgba(255, 236, 225, 0) 100%),
+    linear-gradient(
+      180deg,
+      #2f5578 0%,
+      #4f7799 12%,
+      #9db3c6 28%,
+      #d9bcb2 42%,
+      #e9c6b8 55%,
+      #d6aeb0 66%,
+      #b49aa8 76%,
+      #6f9fb8 86%,
+      #2c8db4 94%,
+      #1a6f99 100%
+    );
+}
+
+// Real photo set in the settings (background-image is set inline).
+.photo {
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+}

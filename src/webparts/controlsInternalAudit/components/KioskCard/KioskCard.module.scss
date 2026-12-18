@@ -1,0 +1,175 @@
+@use '../styles/variables' as v;
+
+// Sizes at the 1440px design width.
+$kiosk-width: 300px;
+
+.kiosk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: $kiosk-width;
+  max-width: 100%;
+  color: v.$white;
+  text-decoration: none;
+  // Own stacking layer, so the frame's dark side (z-index -1) stays visible behind the frame.
+  isolation: isolate;
+  transition: filter 0.25s ease;
+
+  &:focus-visible {
+    outline: 3px solid v.$cyan-glow;
+    outline-offset: 6px;
+    border-radius: 24px;
+  }
+}
+
+// Frame holding the screen.
+.head {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 18px;
+  border-radius: 34px 34px 22px 22px;
+  background: linear-gradient(160deg, v.$teal-100 0%, v.$teal-300 22%, v.$teal-500 60%, v.$teal-600 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.18),
+    0 12px 28px rgba(9, 40, 48, 0.35);
+  transition: box-shadow 0.25s ease;
+}
+
+// Darker right side, so the frame looks three-dimensional.
+.side {
+  position: absolute;
+  top: 18px;
+  right: -22px;
+  bottom: 10px;
+  width: 36px;
+  border-radius: 0 26px 18px 0;
+  background: linear-gradient(90deg, #1d4950 0%, #0f2b30 100%);
+  z-index: -1;
+}
+
+// Kiosk on the right of the row: seen from the other side.
+.sideLeft {
+  right: auto;
+  left: -22px;
+  border-radius: 26px 0 0 18px;
+  background: linear-gradient(270deg, #1d4950 0%, #0f2b30 100%);
+}
+
+.bezel {
+  display: block;
+  padding: 14px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #111a20 0%, #0b1216 100%);
+  box-shadow: inset 0 0 0 2px rgba(127, 208, 216, 0.35);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 290px;
+  padding: 24px 14px 18px;
+  border: 1px solid rgba(160, 205, 214, 0.45);
+  background:
+    linear-gradient(rgba(124, 196, 210, 0.07) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(90deg, rgba(124, 196, 210, 0.07) 1px, transparent 1px) 0 0 / 14px 14px,
+    radial-gradient(ellipse 80% 70% at 50% 55%, v.$screen-700 0%, v.$screen-900 100%);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.titleLine {
+  display: block;
+}
+
+.icon {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+// Pedestal below the head.
+.stand {
+  display: block;
+  width: 90%;
+  height: 300px;
+  margin-top: -6px;
+  border-radius: 0 0 10px 10px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(255, 255, 255, 0.12) 30%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.22) 100%),
+    linear-gradient(180deg, v.$teal-400 0%, #49c9d2 55%, #6edde2 100%);
+  box-shadow: 0 10px 22px rgba(8, 54, 60, 0.3);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.base {
+  display: block;
+  width: 96%;
+  height: 14px;
+  background: #121519;
+}
+
+// Lit up (as on the server site): the whole kiosk turns bright cyan, the screen gets a glowing
+// cyan edge and a lighter picture.
+.kiosk:hover,
+.kiosk:focus-visible {
+  filter: brightness(1.08) saturate(1.2);
+
+  .head {
+    background: linear-gradient(160deg, #e6fdff 0%, #8ff0f6 20%, #3fd6e2 60%, #23b3c2 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -6px 12px rgba(0, 0, 0, 0.1),
+      0 0 24px 4px rgba(79, 227, 240, 0.7),
+      0 0 60px 12px rgba(79, 227, 240, 0.3);
+  }
+
+  .screen {
+    border-color: rgba(170, 250, 255, 0.9);
+    background:
+      linear-gradient(rgba(150, 230, 240, 0.1) 1px, transparent 1px) 0 0 / 14px 14px,
+      linear-gradient(90deg, rgba(150, 230, 240, 0.1) 1px, transparent 1px) 0 0 / 14px 14px,
+      radial-gradient(ellipse 80% 70% at 50% 55%, #22505c 0%, #12313a 100%);
+    box-shadow:
+      inset 0 0 28px rgba(79, 227, 240, 0.45),
+      0 0 0 2px rgba(150, 245, 255, 0.85);
+  }
+
+  .stand {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(255, 255, 255, 0.2) 30%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.15) 100%),
+      linear-gradient(180deg, #3fd6e2 0%, #5ae6ee 55%, #8ef3f6 100%);
+    box-shadow: 0 0 30px 6px rgba(79, 227, 240, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiosk,
+  .head,
+  .screen,
+  .stand {
+    transition: none;
+  }
+}
